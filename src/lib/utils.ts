@@ -1,5 +1,7 @@
 import { clsx, type ClassValue } from 'clsx';
 
+export const APP_TIMEZONE = 'Asia/Jakarta';
+
 export function cn(...inputs: ClassValue[]) {
   return clsx(inputs);
 }
@@ -9,6 +11,7 @@ export function formatDate(date: string | Date) {
     day: '2-digit',
     month: 'long',
     year: 'numeric',
+    timeZone: APP_TIMEZONE,
   }).format(new Date(date));
 }
 
@@ -20,6 +23,7 @@ export function formatDateTime(date: string | Date | null | undefined) {
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
+    timeZone: APP_TIMEZONE,
   }).format(new Date(date));
 }
 
@@ -32,8 +36,17 @@ export function parseTimeToMinutes(time: string) {
   return h * 60 + m;
 }
 
+// Ambil jam & menit "sekarang" dalam WIB, terlepas dari timezone server
 export function getNowMinutes(date = new Date()) {
-  return date.getHours() * 60 + date.getMinutes();
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: APP_TIMEZONE,
+  }).formatToParts(date);
+  const h = Number(parts.find((p) => p.type === 'hour')?.value ?? '0');
+  const m = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+  return h * 60 + m;
 }
 
 export function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: number) {

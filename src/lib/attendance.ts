@@ -1,5 +1,5 @@
 import { ALLOWED_LAT, ALLOWED_LNG, ALLOWED_RADIUS_METERS, ATTENDANCE_START } from './constants';
-import { getDistanceMeters, parseTimeToMinutes } from './utils';
+import { getDistanceMeters, parseTimeToMinutes, getNowMinutes } from './utils';
 
 export function validateLocation(lat: number, lng: number) {
   const distance = getDistanceMeters(lat, lng, ALLOWED_LAT, ALLOWED_LNG);
@@ -10,7 +10,9 @@ export function validateLocation(lat: number, lng: number) {
 }
 
 export function getAttendanceStatus(now = new Date()) {
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  // getNowMinutes sudah menghitung berdasarkan jam WIB (Asia/Jakarta),
+  // bukan jam lokal server, supaya konsisten di manapun aplikasi di-deploy.
+  const nowMinutes = getNowMinutes(now);
   const threshold = parseTimeToMinutes(ATTENDANCE_START);
   return nowMinutes <= threshold ? 'HADIR' : 'TERLAMBAT';
 }
