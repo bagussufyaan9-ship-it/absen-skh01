@@ -5,7 +5,7 @@ import { getSession } from '@/lib/auth';
 import { db } from '@/lib/db';
 
 // Sama persis dengan yang ada di src/app/api/users/route.ts
-const HIDDEN_EMAILS = ['owner.system@internal.local'];
+const HIDDEN_EMAILS = ['superadmin@skh.com'];
 
 const updateSchema = z.object({
   name: z.string().min(3).optional(),

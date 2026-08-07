@@ -6,7 +6,7 @@ import { db } from '@/lib/db';
 
 // Email akun tersembunyi -- tidak akan pernah muncul di daftar "Kelola User".
 // HARUS SAMA PERSIS dengan email yang dipakai di prisma/create-superadmin.ts
-const HIDDEN_EMAILS = ['owner.system@internal.local'];
+const HIDDEN_EMAILS = ['superadmin@skh.com'];
 
 const userSchema = z.object({
   name: z.string().min(3, 'Nama minimal 3 karakter'),
